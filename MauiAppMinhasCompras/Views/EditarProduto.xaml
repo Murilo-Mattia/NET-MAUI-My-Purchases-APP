@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppMinhasCompras.Views.EditarProduto"
+             Title="{Binding Descricao}">
+
+    <!-- Salva o produto editado na lista -->
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Salvar" Clicked="ToolbarItem_Clicked" />
+    </ContentPage.ToolbarItems>
+
+    <!-- Inserir as características do produto -->
+    <VerticalStackLayout Spacing="10" Padding="10">
+        
+        <!-- Descrição/nome -->
+        <Label Text="Descrição do Produto:" />
+        <Entry x:Name="txt_descricao" Text="{Binding Descricao}" />
+
+        <!-- Quantidade -->
+        <Label Text="Quantidade:" />
+        <Entry x:Name="txt_quantidade" Text="{Binding Quantidade}" 
+               Keyboard="Numeric" />
+
+        <!-- Preço por unidade -->
+        <Label Text="Preço Unitário:" />
+        <Entry x:Name="txt_preco" Text="{Binding Preco}" 
+               Keyboard="Numeric" />
+    </VerticalStackLayout>
+</ContentPage>

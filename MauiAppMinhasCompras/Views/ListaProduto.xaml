@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppMinhasCompras.Views.ListaProduto"
+             Title="Minhas Compras">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+
+            <!-- Label padrão -->
+            <Style TargetType="Label">
+                <Setter Property="VerticalTextAlignment" Value="Center" />
+            </Style>
+
+            <!-- Header Grid -->
+            <Style x:Key="cabecalho_listview" TargetType="Grid">
+                <Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Primary}}" />
+            </Style>
+
+            <!-- Header Labels -->
+            <Style x:Key="HeaderLabelStyle" TargetType="Label">
+                <Setter Property="HorizontalTextAlignment" Value="Center"/>
+                <Setter Property="VerticalTextAlignment" Value="Center"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="HorizontalOptions" Value="Fill"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <!-- Layout principal -->
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+
+        <!-- Botões -->
+        <Grid Grid.Row="0"
+      RowDefinitions="Auto,Auto"
+      ColumnDefinitions="*,*"
+      Padding="10"
+      RowSpacing="10"
+      ColumnSpacing="10">
+
+            <!-- LINHA 1 -->
+            <Button Grid.Row="0" Grid.Column="0"
+            Text="Adicionar"
+            Clicked="ToolbarItem_Clicked"
+            BackgroundColor="{StaticResource Primary}"
+            TextColor="White"
+            CornerRadius="12" />
+
+            <Button Grid.Row="0" Grid.Column="1"
+            Text="Categorias"
+            Clicked="BtnCategorias_Clicked"
+            BackgroundColor="{StaticResource Primary}"
+            TextColor="White"
+            CornerRadius="12" />
+
+            <!-- LINHA 2 -->
+            <Button Grid.Row="1" Grid.Column="0"
+            Text="Somar"
+            Clicked="ToolbarItem_Clicked_1"
+            BackgroundColor="{StaticResource Primary}"
+            TextColor="White"
+            CornerRadius="12" />
+
+            <Button Grid.Row="1" Grid.Column="1"
+            Text="Relatório"
+            Clicked="ToolbarItem_Relatorio"
+            BackgroundColor="{StaticResource Primary}"
+            TextColor="White"
+            CornerRadius="12" />
+
+        </Grid>
+
+        <!-- Barra de busca -->
+        <SearchBar Grid.Row="1"
+                   x:Name="txt_search"
+                   Placeholder="Buscar Produtos"
+                   TextChanged="txt_search_TextChanged">
+            <SearchBar.Margin>
+                <OnPlatform x:TypeArguments="Thickness">
+                    <On Platform="Android" Value="-15,0,0,0" />
+                    <On Platform="UWP" Value="5,0,5,0" />
+                </OnPlatform>
+            </SearchBar.Margin>
+        </SearchBar>
+
+        <!-- Área da lista -->
+        <Frame Grid.Row="3"
+               Padding="0"
+               Margin="10"
+               HasShadow="False"
+               BorderColor="{StaticResource Gray950}"
+               BackgroundColor="{StaticResource Gray950}"
+               VerticalOptions="Fill"
+               HorizontalOptions="Fill">
+
+            <ListView x:Name="lst_produtos"
+                      IsPullToRefreshEnabled="True"
+                      Refreshing="lst_produtos_Refreshing"
+                      ItemSelected="lst_produtos_ItemSelected"
+                      VerticalOptions="Fill"
+                      HorizontalOptions="Fill">
+
+                <!-- HEADER -->
+                <ListView.Header>
+                    <!-- Coluna flexível (*) para deixar o layout mais responsivo -->
+                    <Grid ColumnDefinitions="30, 100, 50, 80, 90, 100"
+                          HorizontalOptions="Fill"
+                          Style="{StaticResource cabecalho_listview}">
+
+                        <Label Grid.Column="0" Text="ID" Style="{StaticResource HeaderLabelStyle}" />
+                        <Label Grid.Column="1" Text="Descrição" Style="{StaticResource HeaderLabelStyle}" />
+                        <Label Grid.Column="2" Text="Qnt." Style="{StaticResource HeaderLabelStyle}" />
+                        <Label Grid.Column="3" Text="Preço Un." Style="{StaticResource HeaderLabelStyle}" />
+                        <Label Grid.Column="4" Text="Total" Style="{StaticResource HeaderLabelStyle}" />
+                        <Label Grid.Column="5" Text="{Binding Categoria}" HorizontalTextAlignment="Center"/>
+                    </Grid>
+                </ListView.Header>
+
+                <!-- ITENS -->
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+
+                            <ViewCell.ContextActions>
+                                <MenuItem Text="Remover"
+                                          Clicked="MenuItem_Clicked"
+                                          IsDestructive="True"/>
+                            </ViewCell.ContextActions>
+
+                            <!-- Mesmo padrão do Header: Coluna é flexível (*) -->
+                            <Grid ColumnDefinitions="40,*,60,80,90"
+                                  BackgroundColor="{StaticResource Gray900}">
+
+                                <!-- ID -->
+                                <Label Grid.Column="0"
+                                       Text="{Binding Id}"
+                                       Padding="5"
+                                       HorizontalTextAlignment="Center"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="1"/>
+
+                                <!-- Descrição -->
+                                <Label Grid.Column="1"
+                                       Text="{Binding Descricao}"
+                                       HorizontalTextAlignment="Start"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="1"/>
+
+                                <!-- Quantidade -->
+                                <Label Grid.Column="2"
+                                       Text="{Binding Quantidade}"
+                                       HorizontalTextAlignment="Center"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="1"/>
+
+                                <!-- Preço -->
+                                <Label Grid.Column="3"
+                                       Text="{Binding Preco, StringFormat='{}{0:c}'}"
+                                       HorizontalTextAlignment="Center"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="1"/>
+
+                                <!-- Total -->
+                                <Label Grid.Column="4"
+                                       Text="{Binding Total, StringFormat='{}{0:c}'}"
+                                       HorizontalTextAlignment="Center"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="1"/>
+
+                            </Grid>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+
+            </ListView>
+        </Frame>
+    </Grid>
+</ContentPage>
